@@ -36,18 +36,18 @@ The project began as a Wells Fargo / Forage job-simulation scaffold (four bare J
 
 | Capability | What it does |
 |---|---|
-| 💵 **Exact money** | `Money` value object — `BigDecimal` + ISO-4217 currency, banker's rounding, currency-checked arithmetic. No floating point in money/ledgers. |
-| 📒 **Immutable ledgers** | `Transaction`, `Trade`, `PriceQuote` are append-only and fully audited (`@CreatedDate`/`@CreatedBy`, `@Version`). |
-| 🔐 **Concurrency-safe** | Optimistic locking (`@Version`) everywhere; pessimistic row locks on the hot balance/portfolio paths; idempotent posting by reference number. |
-| 📈 **Valuation** | FX-aware portfolio market value + unrealised P&L, N+1-safe. |
-| 📊 **Analytics engine** | Volatility, Sharpe ratio, max drawdown, beta & alpha — for a security or a whole portfolio (trade-aware, as-of holdings reconstruction). |
-| ⚖️ **Automated rebalancing** | Drift-aware target-allocation engine that computes and executes the trades to reach targets. |
-| 🔴 **Live valuation** | STOMP/WebSocket push of refreshed valuations on every price tick. |
-| 🛡️ **Security** | Stateless JWT auth, BCrypt, role-based access control. |
-| ♻️ **Resilience** | Retry (exponential backoff) + circuit breaker on the FX feed, with graceful fallback. |
-| ⚡ **Caching** | Redis-backed cache for volatile FX rates (TTL), in-memory in dev. |
-| 🔭 **Observability** | Actuator health, Micrometer/Prometheus metrics, structured JSON logging. |
-| 🗄️ **Migrations** | Flyway-managed schema in production (`validate`), `ddl-auto` in dev. |
+| **Exact money** | `Money` value object — `BigDecimal` + ISO-4217 currency, banker's rounding, currency-checked arithmetic. No floating point in money/ledgers. |
+| **Immutable ledgers** | `Transaction`, `Trade`, `PriceQuote` are append-only and fully audited (`@CreatedDate`/`@CreatedBy`, `@Version`). |
+| **Concurrency-safe** | Optimistic locking (`@Version`) everywhere; pessimistic row locks on the hot balance/portfolio paths; idempotent posting by reference number. |
+| **Valuation** | FX-aware portfolio market value + unrealised P&L, N+1-safe. |
+| **Analytics engine** | Volatility, Sharpe ratio, max drawdown, beta & alpha — for a security or a whole portfolio (trade-aware, as-of holdings reconstruction). |
+| **Automated rebalancing** | Drift-aware target-allocation engine that computes and executes the trades to reach targets. |
+| **Live valuation** | STOMP/WebSocket push of refreshed valuations on every price tick. |
+| **Security** | Stateless JWT auth, BCrypt, role-based access control. |
+| **Resilience** | Retry (exponential backoff) + circuit breaker on the FX feed, with graceful fallback. |
+| **Caching** | Redis-backed cache for volatile FX rates (TTL), in-memory in dev. |
+| **Observability** | Actuator health, Micrometer/Prometheus metrics, structured JSON logging. |
+| **Migrations** | Flyway-managed schema in production (`validate`), `ddl-auto` in dev. |
 
 ---
 
